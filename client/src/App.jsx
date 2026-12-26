@@ -100,7 +100,7 @@ export default function App() {
 
 
   const loginForm = (
-    <main>
+    <main className="auth-page">
       <h1>Study Desk</h1>
       <h2>{isSignup ? 'Create an account' : 'Log in'}</h2>
 
@@ -128,13 +128,13 @@ export default function App() {
                 name="password"
                 type="password"
                 autoComplete={isSignup ? 'new-password' : 'current-password'}
-                minLength={isSignup ? 15 : undefined}
+                minLength={isSignup ? 7 : undefined}
                 maxLength={128}
                 required
               />
             </label>
           </p>
-          {isSignup && <p>Use at least 15 characters.</p>}
+          {isSignup && <p>Use at least 7 characters.</p>}
           <button type="submit">{isSignup ? 'Sign up' : 'Log in'}</button>
         </fieldset>
       </form>

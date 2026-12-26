@@ -73,9 +73,9 @@ app.post('/api/auth/signup', async (req, res) => {
   const validEmail = email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 
   if (!name || name.length > 80 || !validEmail ||
-      password.length < 15 || password.length > 128) {
+      password.length < 7 || password.length > 128) {
     return res.status(400).json({
-      message: 'Enter a name up to 80 characters, a valid email, and a password of 15–128 characters.',
+      message: 'Enter a name up to 80 characters, a valid email, and a password of 7–128 characters.',
     })
   }
 
