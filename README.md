@@ -2,6 +2,10 @@
 
 Study Desk is a personal study planner built with React, Node.js, Express, and MongoDB. It brings notes, tasks, and a calendar together in one account.
 
+## Live application
+
+Try Study Desk at [https://study-desk-qeb1.onrender.com](https://study-desk-qeb1.onrender.com). The application is hosted on Render and uses MongoDB Atlas for its database.
+
 ## Features
 
 | Area | What you can do |
@@ -18,7 +22,8 @@ Each account has its own notes, tasks, events, and focus sessions. Changing a ta
 
 - **Frontend:** React, Vite, and React Router
 - **Backend:** Node.js and Express
-- **Database:** MongoDB
+- **Database:** MongoDB, hosted on MongoDB Atlas
+- **Application hosting:** Render
 - **Authentication:** Cookie-based sessions stored in MongoDB and passwords hashed with Argon2
 
 ## Local setup
@@ -32,7 +37,7 @@ Each account has its own notes, tasks, events, and focus sessions. Changing a ta
 ### 1. Clone the repository and install dependencies
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git study-desk
+git clone https://github.com/Ohil09/Study-desk.git study-desk
 cd study-desk
 
 cd server
@@ -44,7 +49,7 @@ npm ci
 
 ### 2. Configure the backend
 
-Create a `.env` file inside the `server` folder:
+For local development, create a `.env` file inside the `server` folder:
 
 ```dotenv
 MONGODB_URI=mongodb://127.0.0.1:27017/study_desk
@@ -58,6 +63,8 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
 Paste the generated value into `SESSION_SECRET`. Keep `server/.env` out of Git.
+
+For the hosted deployment, set `MONGODB_URI` to your MongoDB Atlas connection string and set `SESSION_SECRET` in the Render service's environment variables.
 
 ### 3. Start the backend
 
