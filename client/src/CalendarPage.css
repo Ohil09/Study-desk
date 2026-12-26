@@ -1,0 +1,47 @@
+.calendar-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+  max-width: 44rem;
+}
+
+.calendar-grid > strong {
+  text-align: center;
+}
+
+.calendar-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0.25rem;
+}
+
+.calendar-day[aria-pressed='true'] {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+.calendar-events,
+.calendar-tasks {
+  border-radius: 0.25rem;
+  padding: 0.05rem 0.2rem;
+  overflow-wrap: anywhere;
+}
+
+.calendar-events {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.calendar-tasks {
+  background: #dcfce7;
+  color: #14532d;
+}

@@ -1,0 +1,157 @@
+#root:has(.study-shell) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.study-shell {
+  min-height: 100vh;
+  text-align: left;
+  background: #f8fafc;
+  color: #172033;
+}
+
+.study-header {
+  border-bottom: 1px solid #dbe2ea;
+  background: white;
+}
+
+.study-header-inner,
+.study-content {
+  box-sizing: border-box;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding: 1rem;
+}
+
+.study-header-inner,
+.study-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.study-header-inner {
+  gap: 1.25rem;
+}
+
+.study-brand {
+  color: #172033;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.study-nav a {
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.35rem;
+  color: #42526b;
+  text-decoration: none;
+}
+
+.study-nav a:hover,
+.study-nav a[aria-current="page"] {
+  background: #e7efff;
+  color: #17449b;
+}
+
+.study-profile {
+  position: relative;
+  margin-inline-start: auto;
+}
+
+.study-profile summary {
+  cursor: pointer;
+  padding: 0.4rem 0.65rem;
+}
+
+.study-profile-panel {
+  position: absolute;
+  inset-inline-end: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  width: min(16rem, calc(100vw - 2rem));
+  margin-top: 0.4rem;
+  padding: 1rem;
+  border: 1px solid #dbe2ea;
+  border-radius: 0.5rem;
+  background: white;
+  box-shadow: 0 0.5rem 1.5rem rgb(23 32 51 / 12%);
+  overflow-wrap: anywhere;
+}
+
+.study-profile-panel p {
+  margin: 0.25rem 0 0.75rem;
+  color: #42526b;
+}
+
+@media (max-width: 36rem) {
+  .study-header-inner {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .study-nav {
+    order: 1;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+.study-shell {
+  color-scheme: light;
+}
+
+.study-shell :is(h1, h2, h3, legend, label) {
+  color: #172033;
+}
+
+.study-content h1 {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.study-shell :is(button, input, textarea, select) {
+  box-sizing: border-box;
+  font: inherit;
+  color: #172033;
+  background: #fff;
+  border: 1px solid #94a3b8;
+  border-radius: 0.375rem;
+}
+
+.study-shell button {
+  padding: 0.4rem 0.65rem;
+  cursor: pointer;
+}
+
+.study-shell button:hover:not(:disabled) {
+  background: #eef4ff;
+}
+
+.study-shell button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.study-shell :is(input, textarea, select) {
+  max-width: 100%;
+  padding: 0.4rem 0.55rem;
+}
+
+.study-shell :is(button, input, textarea, select, summary, a):focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.study-shell .calendar-day {
+  min-width: 0;
+  padding: 0.25rem;
+}
+
+.study-shell .calendar-day[aria-pressed="true"] {
+  background: #dbeafe;
+  color: #17449b;
+}
