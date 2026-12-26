@@ -7,6 +7,8 @@ import { createNotesRouter } from './notes.js'
 import { createTasksRouter } from './tasks.js'
 import { createCalendarRouter } from './calendar.js'
 import { createFocusSessionsRouter } from './focus-sessions.js'
+import { fileURLToPath } from 'node:url'
+
 
 const { MONGODB_URI, SESSION_SECRET } = process.env
 
@@ -28,10 +30,19 @@ const focusSessions = db.collection('focusSessions')
 await users.createIndex({ email: 1 }, { unique: true })
 await focusSessions.createIndex({ activeOwnerId: 1 }, { unique: true, sparse: true })
 await focusSessions.createIndex({ ownerId: 1, status: 1, endedAt: -1 })
+const isProduction = process.env.NODE_ENV === 'production'
 
 const app = express()
 const cookieName = 'study_desk_session'
-const cookieOptions = { httpOnly: true, sameSite: 'lax' }
+if (isProduction) {
+  app.set('trust proxy', 1)
+}
+
+const cookieOptions = {
+  httpOnly: true,
+  sameSite: 'lax',
+  secure: isProduction,
+}
 
 app.use(express.json({ limit: '32kb' }))
 
@@ -150,6 +161,23 @@ app.use('/api/tasks', createTasksRouter(tasks))
 app.use('/api/calendar', createCalendarRouter(events, tasks))
 app.use('/api/focus-sessions', createFocusSessionsRouter(focusSessions, tasks))
 
+if (isProduction) {
+  const clientDist = fileURLToPath(new URL('../client/dist/', import.meta.url))
+  const clientIndex = fileURLToPath(new URL('../client/dist/index.html', import.meta.url))
+
+  app.use('/api', (req, res) => {
+    res.status(404).json({ message: 'API route not found.' })
+  })
+
+  app.use(express.static(clientDist))
+
+  app.get('/{*path}', (req, res, next) => {
+    res.sendFile(clientIndex, (error) => {
+      if (error) next(error)
+    })
+  })
+}
+
 app.use((error, req, res, next) => {
   if (error.status === 400 || error.status === 413) {
     return res.status(error.status).json({
@@ -161,6 +189,9 @@ app.use((error, req, res, next) => {
   res.status(500).json({ message: 'Something went wrong on the server.' })
 })
 
-app.listen(3000, '127.0.0.1', () => {
-  console.log('Study Desk API is running at http://127.0.0.1:3000')
+const port = Number(process.env.PORT ?? 3000)
+const host = isProduction ? '0.0.0.0' : '127.0.0.1'
+
+app.listen(port, host, () => {
+  console.log(`Study Desk is listening on port ${port}`)
 })
