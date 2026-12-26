@@ -1,10 +1,12 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import FocusSession from './FocusSession'
 import './StudyDeskLayout.css'
 
 export default function StudyDeskLayout({ user, onLogout, busy, error }) {
   const profileRef = useRef(null)
   const { pathname } = useLocation()
+  const [focusOpen, setFocusOpen] = useState(false)
 
   useEffect(() => {
     function closeOnOutsideClick(event) {
@@ -39,6 +41,15 @@ export default function StudyDeskLayout({ user, onLogout, busy, error }) {
             <NavLink to="/calendar" end>Calendar</NavLink>
           </nav>
 
+          <button
+            className="focus-launch"
+            type="button"
+            onClick={() => setFocusOpen(true)}
+          >
+            <span className="focus-launch-label">Start focus session</span>
+            <span className="focus-launch-short">Focus</span>
+          </button>
+
           <details
             key={pathname}
             ref={profileRef}
@@ -61,6 +72,7 @@ export default function StudyDeskLayout({ user, onLogout, busy, error }) {
         {error && <p role="alert">{error}</p>}
         <Outlet />
       </main>
+      {focusOpen && <FocusSession onClose={() => setFocusOpen(false)} />}
     </div>
   )
 }

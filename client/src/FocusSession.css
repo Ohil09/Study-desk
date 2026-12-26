@@ -1,0 +1,280 @@
+.focus-dialog {
+  width: min(36rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: min(90vh, 50rem);
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 1.35rem;
+  background: transparent;
+  color: var(--ink);
+}
+
+.focus-dialog::backdrop {
+  background: rgb(44 34 47 / 38%);
+  backdrop-filter: blur(4px);
+}
+
+.focus-panel {
+  max-height: min(90vh, 50rem);
+  padding: 1.6rem;
+  overflow-y: auto;
+  border: 1px solid rgb(238 229 231 / 90%);
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(ellipse at 95% 0%, rgb(245 229 238 / 55%), transparent 17rem),
+    var(--paper);
+  box-shadow: 0 24px 70px rgb(38 28 42 / 20%);
+}
+
+.focus-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.focus-kicker {
+  margin: 0 0 0.2rem;
+  color: var(--pink-deep);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.focus-panel-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.focus-panel .focus-close {
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border-color: var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.focus-message {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.75rem;
+  background: var(--pink-pale);
+  color: var(--pink-deep);
+  font-size: 0.9rem;
+}
+
+.focus-message.focus-notice {
+  background: var(--mint);
+  color: #51755c;
+}
+
+.focus-start,
+.focus-timer {
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: rgb(255 255 255 / 82%);
+  text-align: center;
+}
+
+.focus-duration-badge {
+  display: inline-flex;
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  background: var(--lavender);
+  color: var(--lavender-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.focus-start > p {
+  margin: 0.8rem 0 1.1rem;
+  color: var(--muted);
+}
+
+.focus-start > label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.focus-start > label span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.focus-start > select {
+  width: 100%;
+}
+
+.focus-start .focus-start-button {
+  width: 100%;
+  margin-top: 0.9rem;
+}
+
+.focus-timer-label {
+  margin: 0;
+  color: var(--pink-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.focus-clock {
+  margin: 0.25rem 0 0.65rem;
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3.7rem, 16vw, 5.5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+}
+
+.focus-progress {
+  height: 0.45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--lavender);
+}
+
+.focus-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--pink), #c7b9e7);
+  transition: width 400ms linear;
+}
+
+.focus-task-name {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.focus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.2rem;
+}
+
+.focus-panel .focus-primary {
+  border-color: transparent;
+  background: var(--pink);
+  color: white;
+}
+
+.focus-panel .focus-primary:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--pink-deep);
+}
+
+.focus-history {
+  margin-top: 1.5rem;
+}
+
+.focus-history h3 {
+  margin: 0 0 0.7rem;
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.15rem;
+}
+
+.focus-empty {
+  margin: 0;
+  padding: 0.95rem 1rem;
+  border-radius: 0.8rem;
+  background: #fbf7f5;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.focus-history ul {
+  display: grid;
+  gap: 0.55rem;
+  max-height: 14rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.focus-history li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: white;
+}
+
+.focus-history .focus-history-mark {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pink-pale);
+  color: var(--pink-deep);
+}
+
+.focus-history-details {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+}
+
+.focus-history-details strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.88rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.focus-history-details small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.focus-history-duration {
+  color: var(--lavender-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 36rem) {
+  .focus-panel {
+    padding: 1.1rem;
+    border-radius: 1.1rem;
+  }
+
+  .focus-start,
+  .focus-timer {
+    padding: 1.1rem;
+  }
+
+  .focus-actions {
+    gap: 0.4rem;
+  }
+
+  .focus-actions button {
+    flex: 1 1 auto;
+  }
+}

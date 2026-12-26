@@ -10,8 +10,9 @@ Study Desk is a personal study planner built with React, Node.js, Express, and M
 | Notes | Create, edit, and delete plain-text study notes. |
 | Tasks | Add tasks with optional due dates, edit them, mark them complete, reopen them, and delete them. |
 | Calendar | Browse months, select a day, and create, edit, or delete scheduled events. Dated tasks also appear on the calendar. |
+| Focus sessions | Start a 25-minute timer, optionally link an open task, pause or resume, and review your 50 most recent completed sessions. An active session survives refreshes. |
 
-Each account has its own notes, tasks, and events. Changing a task’s due date on the Tasks page moves its deadline on the Calendar.
+Each account has its own notes, tasks, events, and focus sessions. Changing a task’s due date on the Tasks page moves its deadline on the Calendar.
 
 ## Tech stack
 

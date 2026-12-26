@@ -6,6 +6,7 @@ import * as argon2 from 'argon2'
 import { createNotesRouter } from './notes.js'
 import { createTasksRouter } from './tasks.js'
 import { createCalendarRouter } from './calendar.js'
+import { createFocusSessionsRouter } from './focus-sessions.js'
 
 const { MONGODB_URI, SESSION_SECRET } = process.env
 
@@ -23,7 +24,10 @@ const users = db.collection('users')
 const notes = db.collection('notes')
 const tasks = db.collection('tasks')
 const events = db.collection('events')
+const focusSessions = db.collection('focusSessions')
 await users.createIndex({ email: 1 }, { unique: true })
+await focusSessions.createIndex({ activeOwnerId: 1 }, { unique: true, sparse: true })
+await focusSessions.createIndex({ ownerId: 1, status: 1, endedAt: -1 })
 
 const app = express()
 const cookieName = 'study_desk_session'
@@ -144,6 +148,7 @@ app.post('/api/auth/logout', (req, res, next) => {
 app.use('/api/notes', createNotesRouter(notes))
 app.use('/api/tasks', createTasksRouter(tasks))
 app.use('/api/calendar', createCalendarRouter(events, tasks))
+app.use('/api/focus-sessions', createFocusSessionsRouter(focusSessions, tasks))
 
 app.use((error, req, res, next) => {
   if (error.status === 400 || error.status === 413) {

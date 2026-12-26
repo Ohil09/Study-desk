@@ -60,7 +60,7 @@
   border-radius: 0.85rem;
   background: var(--pink-pale);
   color: var(--pink-deep);
-  content: '✿';
+  content: '✦';
   font-family: sans-serif;
   font-size: 1.1rem;
 }
@@ -91,6 +91,23 @@
 
 .study-nav a:active {
   transform: scale(0.97);
+}
+
+.study-header .focus-launch {
+  padding: 0.6rem 0.95rem;
+  border-color: transparent;
+  background: var(--pink);
+  color: white;
+  white-space: nowrap;
+}
+
+.study-header .focus-launch:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--pink-deep);
+}
+
+.focus-launch-short {
+  display: none;
 }
 
 .study-profile {
@@ -369,6 +386,10 @@
     margin-inline-start: 0;
   }
 
+  .study-header .focus-launch {
+    margin-inline-start: auto;
+  }
+
   .study-nav {
     order: 1;
     width: 100%;
@@ -379,6 +400,14 @@
     flex: 1;
     padding: 0.55rem 0.4rem;
     text-align: center;
+  }
+
+  .focus-launch-label {
+    display: none;
+  }
+
+  .focus-launch-short {
+    display: inline;
   }
 
   .study-content {
